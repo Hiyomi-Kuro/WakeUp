@@ -32,6 +32,12 @@ python tools/audit_native_apk.py
 
 Gradle 生成 APK 的默认位置：`app/build/outputs/apk/debug/app-debug.apk`。根工程的临时报告输出已重定向到 `.tmp/gradle-root/`；子工程 `app/build/` 不变。根目录 `app-debug.apk` 是保留的已核验基线副本，不要无条件覆盖。项目当前的 UI 验证**尚未全部通过**；参阅 Phase 13 报告，不要以“能编译”替代“功能已修复”。
 
+## Debug 签名
+
+Debug 构建统一使用仓库内的 [`app/debug.keystore`](app/debug.keystore)（Android Debug 证书，别名 `androiddebugkey`，store 密码与 key 密码均为 `android`），不再依赖本机的 `~/.android/debug.keystore`。因此任何机器执行 `:app:assembleDebug` 生成的 APK，都与根目录基线 `app-debug.apk` 使用同一张证书签名（证书 SHA-256：`b8849d6e0146f3fa8c95e5911f444372b6693162142e1aa93d1700a2da3be088`）。
+
+这是一把**公开的调试密钥，仅用于 debug 构建**：不要用于 release 或正式分发，也不要把其他密钥加入仓库。详见 [docs/debug-signing.md](docs/debug-signing.md)。
+
 ## 临时文件管理
 
 ```powershell

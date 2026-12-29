@@ -324,6 +324,24 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Debug builds use the checked-in shared debug keystore so every machine
+    // produces an APK signed with the same Android Debug certificate.
+    // This key is public: use it for debug builds only, never for release.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("app/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
 }
 
 val compileHuaweiSystemApiStubs = tasks.register<JavaCompile>("compileHuaweiSystemApiStubs") {

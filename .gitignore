@@ -24,3 +24,9 @@ javac.*.args
 # over 100 MB
 artifacts/startup-fix-20261021/current-classes2.dexdump.txt
 artifacts/startup-fix-20261021/dex-temp/classes2-dexdump-full.txt
+
+# Signing keys: track only the intentionally shared debug keystore.
+# Release keystores and other key stores must never be committed.
+*.jks
+*.keystore
+!app/debug.keystore
